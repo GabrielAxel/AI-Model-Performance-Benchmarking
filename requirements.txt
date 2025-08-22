@@ -1,0 +1,33 @@
+numpy>=1.21.0
+pandas>=1.3.0
+scikit-learn>=1.0.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+jinja2>=3.0.0
+pyyaml>=6.0
+psutil>=5.8.0
+
+# Optional dependencies for enhanced functionality
+scipy>=1.7.0
+jupyter>=1.0.0
+plotly>=5.0.0
+dash>=2.0.0
+
+# For neural network models (if using)
+torch>=1.10.0
+tensorflow>=2.7.0
+
+# For NLP models (if using)
+transformers>=4.15.0
+tokenizers>=0.11.0
+
+# For computer vision (if using)
+opencv-python>=4.5.0
+pillow>=8.0.0
+
+# Development and testing
+pytest>=6.0.0
+pytest-cov>=3.0.0
+black>=21.0.0
+flake8>=4.0.0
+mypy>=0.910

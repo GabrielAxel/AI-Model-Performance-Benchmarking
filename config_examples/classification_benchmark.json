@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "name": "research_model",
+      "model_path": "models/research_classifier.py",
+      "model_type": "custom",
+      "load_function": "load_model",
+      "predict_function": "predict",
+      "preprocessing_function": "preprocess",
+      "task_type": "classification",
+      "description": "Novel research classifier with advanced feature engineering"
+    },
+    {
+      "name": "random_forest_baseline",
+      "model_path": "models/baseline_rf.py",
+      "model_type": "sklearn",
+      "load_function": "load_model",
+      "predict_function": "predict",
+      "task_type": "classification",
+      "description": "Random Forest baseline classifier"
+    },
+    {
+      "name": "svm_baseline",
+      "model_path": "models/baseline_svm.py",
+      "model_type": "sklearn",
+      "load_function": "load_model",
+      "predict_function": "predict",
+      "task_type": "classification",
+      "description": "Support Vector Machine baseline"
+    }
+  ],
+  "datasets": ["iris", "wine", "breast_cancer"],
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall", 
+    "f1_score",
+    "roc_auc",
+    "precision_macro",
+    "recall_macro",
+    "f1_macro",
+    "predictions_per_second",
+    "latency_p95"
+  ],
+  "output_dir": "results/classification_benchmark",
+  "log_level": "INFO",
+  "random_seed": 42,
+  "num_runs": 3,
+  "batch_size": 32,
+  "timeout_seconds": 1800,
+  "generate_plots": true,
+  "generate_html_report": true,
+  "generate_json_report": true,
+  "generate_csv_summary": true,
+  "confidence_level": 0.95,
+  "significance_threshold": 0.05,
+  "monitor_memory": true,
+  "monitor_gpu_usage": false,
+  "parallel_execution": false,
+  "max_workers": 4,
+  "cache_predictions": true
+}

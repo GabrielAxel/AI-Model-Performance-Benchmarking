@@ -1,0 +1,69 @@
+models:
+  - name: research_regressor
+    model_path: models/research_regressor.py
+    model_type: custom
+    load_function: load_model
+    predict_function: predict
+    preprocessing_function: preprocess
+    task_type: regression
+    description: "Novel neural network regressor with attention mechanism"
+    parameters:
+      learning_rate: 0.001
+      hidden_units: [128, 64, 32]
+      dropout_rate: 0.2
+      
+  - name: linear_regression_baseline
+    model_path: models/baseline_linear.py
+    model_type: sklearn
+    load_function: load_model
+    predict_function: predict
+    task_type: regression
+    description: "Linear regression baseline"
+    
+  - name: gradient_boosting_baseline
+    model_path: models/baseline_gbm.py
+    model_type: sklearn
+    load_function: load_model
+    predict_function: predict
+    task_type: regression
+    description: "Gradient Boosting regression baseline"
+
+datasets:
+  - diabetes
+  - boston
+
+metrics:
+  - mse
+  - rmse
+  - mae
+  - r2
+  - mape
+  - predictions_per_second
+  - latency_p95
+  - latency_p99
+
+output_dir: results/regression_benchmark
+log_level: INFO
+random_seed: 42
+num_runs: 5
+batch_size: 64
+timeout_seconds: 3600
+
+# Report configuration
+generate_plots: true
+generate_html_report: true
+generate_json_report: true
+generate_csv_summary: true
+
+# Statistical analysis
+confidence_level: 0.95
+significance_threshold: 0.05
+
+# Resource monitoring
+monitor_memory: true
+monitor_gpu_usage: false
+
+# Performance options
+parallel_execution: true
+max_workers: 2
+cache_predictions: true
